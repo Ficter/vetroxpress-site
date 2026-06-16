@@ -1,0 +1,1035 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VetroXpress | Singapore Last-Mile Logistics</title>
+<meta name="description" content="VetroXpress provides premium Singapore last-mile logistics, parcel coordination, fleet support, and operational delivery solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+html{
+  scroll-behavior:smooth;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:#020817;
+  color:white;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+  linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  z-index:-4;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at top left, rgba(0,140,255,0.18), transparent 30%),
+  radial-gradient(circle at bottom right, rgba(0,255,170,0.12), transparent 30%);
+  z-index:-3;
+}
+.cursor-glow{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(56,189,248,0.12), transparent 70%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 48px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(2,8,23,0.76);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  z-index:999;
+  transition:0.35s;
+}
+nav.scrolled{
+  padding:14px 48px;
+  background:rgba(2,8,23,0.92);
+}
+.logo{
+  width:270px;
+  height:78px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+}
+.logo img{
+  width:300px;
+  transform:translateX(-32px);
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:34px;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:34px;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  opacity:0.86;
+  transition:0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active{
+  color:#38bdf8;
+}
+.nav-cta{
+  padding:14px 22px;
+  border-radius:16px;
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+  font-size:15px;
+  background:linear-gradient(90deg,#2563eb,#22d3ee,#10b981);
+  box-shadow:0 0 30px rgba(56,189,248,0.28);
+  transition:0.35s;
+}
+.nav-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 44px rgba(56,189,248,0.42);
+}
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.menu-toggle span{
+  width:20px;
+  height:2px;
+  background:white;
+  display:block;
+  position:relative;
+}
+.menu-toggle span::before,
+.menu-toggle span::after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:2px;
+  background:white;
+  left:0;
+}
+.menu-toggle span::before{
+  top:-7px;
+}
+.menu-toggle span::after{
+  top:7px;
+}
+/* HERO */
+.hero{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:170px 8% 90px;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(90deg, rgba(2,8,23,0.94) 0%, rgba(2,8,23,0.78) 42%, rgba(2,8,23,0.50) 100%),
+  linear-gradient(rgba(2,8,23,0.20), rgba(2,8,23,0.88)),
+  url('assets/images/hero-bg.jpg');
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.06);
+  z-index:-2;
+  will-change:transform;
+}
+.hero-glow{
+  position:absolute;
+  width:820px;
+  height:820px;
+  left:12%;
+  top:8%;
+  background:radial-gradient(circle, rgba(56,189,248,0.16), transparent 70%);
+  z-index:-1;
+  animation:floatGlow 8s ease-in-out infinite alternate;
+}
+@keyframes floatGlow{
+  from{
+    transform:translateY(-24px) scale(1);
+  }
+  to{
+    transform:translateY(24px) scale(1.08);
+  }
+}
+.hero-content{
+  width:100%;
+  max-width:none;
+  position:relative;
+  z-index:2;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 20px;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:999px;
+  margin-bottom:26px;
+  background:rgba(255,255,255,0.045);
+  backdrop-filter:blur(10px);
+  font-size:14px;
+  color:#dbe7f5;
+}
+.hero-badge::before{
+  content:'';
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#38bdf8;
+  box-shadow:0 0 16px rgba(56,189,248,0.9);
+}
+.hero h1{
+  max-width:760px;
+  font-size:clamp(48px,5.6vw,78px);
+  line-height:1.04;
+  font-weight:900;
+  letter-spacing:-3px;
+  margin-bottom:28px;
+}
+.hero h1 .line{
+  display:block;
+}
+.gradient{
+  background:linear-gradient(90deg,#3b82f6,#38bdf8,#10b981);
+  background-size:200% auto;
+  animation:gradientFlow 6s linear infinite;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+@keyframes gradientFlow{
+  to{
+    background-position:200% center;
+  }
+}
+.hero p{
+  font-size:clamp(17px,1.55vw,22px);
+  line-height:1.8;
+  opacity:0.82;
+  max-width:700px;
+  color:#dbe7f5;
+}
+.hero-buttons{
+  margin-top:38px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:17px 30px;
+  border-radius:18px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  transition:0.35s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.btn-primary{
+  background:linear-gradient(90deg,#2563eb,#22d3ee,#10b981);
+  color:white;
+  box-shadow:0 0 36px rgba(56,189,248,0.32);
+}
+.btn-primary:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 55px rgba(56,189,248,0.46);
+}
+.btn-secondary{
+  border:1px solid rgba(255,255,255,0.13);
+  color:white;
+  background:rgba(255,255,255,0.045);
+}
+.btn-secondary:hover{
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(56,189,248,0.34);
+}
+/* HERO FEATURE STRIP */
+.hero-strip{
+  margin-top:54px;
+  width:100%;
+  max-width:none;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:26px;
+  background:rgba(255,255,255,0.045);
+  backdrop-filter:blur(16px);
+  overflow:hidden;
+}
+.strip-item{
+  padding:26px 28px;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.strip-item:last-child{
+  border-right:none;
+}
+.strip-icon{
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(37,99,235,0.9),rgba(34,211,238,0.85));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 0 24px rgba(56,189,248,0.24);
+}
+.strip-icon svg{
+  width:25px;
+  height:25px;
+  stroke:white;
+}
+.strip-item h3{
+  font-size:16px;
+  margin-bottom:6px;
+  line-height:1.25;
+}
+.strip-item p{
+  font-size:14px;
+  line-height:1.5;
+  color:#cbd5e1;
+  opacity:0.78;
+}
+/* SECTIONS */
+section{
+  padding:110px 8%;
+}
+.section-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 18px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.10);
+  background:rgba(255,255,255,0.04);
+  color:#dbe7f5;
+  font-size:14px;
+  margin-bottom:24px;
+}
+.section-title{
+  font-size:clamp(36px,4.2vw,56px);
+  line-height:1.1;
+  font-weight:850;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+.section-subtitle{
+  max-width:760px;
+  color:#cbd5e1;
+  opacity:0.74;
+  font-size:18px;
+  line-height:1.8;
+}
+.split-section{
+  display:grid;
+  grid-template-columns:0.85fr 1.35fr;
+  gap:56px;
+  align-items:start;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:26px;
+}
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:28px;
+  padding:32px;
+  transition:0.4s;
+  backdrop-filter:blur(14px);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 42%);
+  opacity:0;
+  transition:0.35s;
+}
+.card:hover::before{
+  opacity:1;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 40px rgba(56,189,248,0.16);
+}
+.card-icon{
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:24px;
+  box-shadow:0 0 24px rgba(56,189,248,0.22);
+  position:relative;
+  z-index:1;
+}
+.card-icon svg{
+  width:29px;
+  height:29px;
+  stroke:white;
+}
+.card h3{
+  font-size:20px;
+  margin-bottom:12px;
+  position:relative;
+  z-index:1;
+  line-height:1.25;
+}
+.card p{
+  color:#cbd5e1;
+  opacity:0.76;
+  line-height:1.65;
+  font-size:15px;
+  position:relative;
+  z-index:1;
+}
+/* METRICS */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:70px;
+}
+.metric-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:26px;
+  padding:34px;
+  backdrop-filter:blur(14px);
+  text-align:center;
+}
+.metric-number{
+  font-size:44px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+.metric-label{
+  color:#cbd5e1;
+  opacity:0.76;
+  font-size:15px;
+  line-height:1.5;
+}
+/* CTA */
+.cta-panel{
+  margin-top:90px;
+  padding:66px;
+  border-radius:34px;
+  background:
+  radial-gradient(circle at top left, rgba(56,189,248,0.14), transparent 42%),
+  rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  text-align:center;
+  backdrop-filter:blur(14px);
+}
+.cta-panel h2{
+  font-size:clamp(32px,3.5vw,46px);
+  line-height:1.15;
+  margin-bottom:20px;
+}
+.cta-panel p{
+  color:#cbd5e1;
+  opacity:0.76;
+  line-height:1.8;
+  font-size:18px;
+  max-width:760px;
+  margin:auto;
+}
+/* FOOTER */
+footer{
+  padding:100px 8% 70px;
+  text-align:center;
+}
+.footer-logo{
+  width:270px;
+  height:82px;
+  overflow:hidden;
+  margin:auto auto 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.footer-logo img{
+  width:300px;
+  transform:translateX(-32px);
+}
+.footer-text{
+  opacity:0.75;
+  font-size:17px;
+  margin-bottom:18px;
+}
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:36px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+.footer-links a{
+  color:white;
+  text-decoration:none;
+  opacity:0.85;
+}
+.footer-links a:hover{
+  color:#38bdf8;
+}
+/* FLOAT */
+.whatsapp-float{
+  position:fixed;
+  right:26px;
+  bottom:26px;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#4f46e5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:32px;
+  text-decoration:none;
+  box-shadow:0 0 40px rgba(56,189,248,0.45);
+  z-index:999;
+}
+/* ANIMATION */
+.fade-in{
+  opacity:0;
+  transform:translateY(44px);
+  transition:0.9s ease;
+}
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-strip{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .strip-item:nth-child(2){
+    border-right:none;
+  }
+  .strip-item:nth-child(1),
+  .strip-item:nth-child(2){
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .split-section{
+    grid-template-columns:1fr;
+  }
+  .cards{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(max-width:768px){
+  nav{
+    padding:16px 20px;
+  }
+  nav.scrolled{
+    padding:14px 20px;
+  }
+  .logo{
+    width:205px;
+    height:64px;
+  }
+  .logo img{
+    width:235px;
+    transform:translateX(-28px);
+  }
+  .nav-right{
+    gap:14px;
+  }
+  .nav-links{
+    position:absolute;
+    top:100%;
+    left:20px;
+    right:20px;
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+    padding:24px;
+    border-radius:22px;
+    background:rgba(2,8,23,0.96);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+  }
+  .nav-links.open{
+    display:flex;
+  }
+  .nav-links a{
+    font-size:16px;
+  }
+  .nav-cta{
+    display:none;
+  }
+  .menu-toggle{
+    display:flex;
+  }
+  .hero{
+    min-height:auto;
+    padding:150px 24px 80px;
+    text-align:center;
+  }
+  .hero-bg{
+    background:
+    linear-gradient(rgba(2,8,23,0.70), rgba(2,8,23,0.94)),
+    url('assets/images/hero-bg.jpg');
+    background-size:cover;
+    background-position:center;
+  }
+  .hero-content{
+    max-width:100%;
+  }
+  .hero-badge{
+    font-size:12px;
+    padding:10px 16px;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    max-width:none;
+    font-size:clamp(34px,9.6vw,48px);
+    line-height:1.12;
+    letter-spacing:-1.4px;
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:16px;
+    line-height:1.75;
+    max-width:340px;
+    margin:0 auto;
+  }
+  .hero-buttons{
+    margin-top:34px;
+    flex-direction:column;
+    align-items:center;
+  }
+  .btn{
+    width:100%;
+    max-width:330px;
+    padding:17px 24px;
+  }
+  .hero-strip{
+    margin-top:42px;
+    grid-template-columns:repeat(2,1fr);
+    border-radius:24px;
+  }
+  .strip-item{
+    padding:22px 18px;
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:left;
+  }
+  .strip-icon{
+    width:46px;
+    height:46px;
+  }
+  .strip-item h3{
+    font-size:14px;
+  }
+  .strip-item p{
+    font-size:12px;
+  }
+  section{
+    padding:78px 24px;
+  }
+  .section-kicker{
+    font-size:12px;
+  }
+  .section-title{
+    font-size:34px;
+    letter-spacing:-1px;
+  }
+  .section-subtitle{
+    font-size:16px;
+  }
+  .cards{
+    grid-template-columns:1fr;
+  }
+  .card{
+    padding:30px;
+  }
+  .metrics{
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .metric-card{
+    padding:26px 18px;
+  }
+  .metric-number{
+    font-size:34px;
+  }
+  .metric-label{
+    font-size:13px;
+  }
+  .cta-panel{
+    padding:42px 24px;
+    margin-top:64px;
+  }
+  .footer-logo{
+    width:205px;
+    height:64px;
+  }
+  .footer-logo img{
+    width:235px;
+    transform:translateX(-28px);
+  }
+  .whatsapp-float{
+    width:64px;
+    height:64px;
+    right:20px;
+    bottom:20px;
+    font-size:28px;
+  }
+}
+
+.brand-logo{
+  width:auto !important;
+  height:auto !important;
+  overflow:visible !important;
+  display:inline-flex !important;
+  align-items:center;
+  gap:12px;
+  color:white;
+  text-decoration:none;
+  flex-shrink:0;
+}
+.brand-mark{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:0;
+  color:#02111f;
+  background:linear-gradient(135deg,#37e6c2,#2f8cff 72%,#e749a7);
+  box-shadow:0 0 28px rgba(47,140,255,0.45);
+}
+.brand-text{
+  font-size:25px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:0;
+  color:#f8fbff;
+}
+.brand-text span{
+  color:#34e1b7;
+}
+.footer-logo.brand-logo{
+  margin:0 auto 28px !important;
+  justify-content:center;
+}
+.footer-logo.brand-logo .brand-mark{
+  width:50px;
+  height:50px;
+}
+.footer-logo.brand-logo .brand-text{
+  font-size:28px;
+}
+@media(max-width:768px){
+  .brand-logo{gap:10px;}
+  .brand-mark{width:38px;height:38px;border-radius:10px;font-size:12px;}
+  .brand-text{font-size:21px;}
+  .footer-logo.brand-logo .brand-text{font-size:24px;}
+}
+</style>
+</head>
+<body>
+<div class="cursor-glow"></div>
+<nav id="navbar">
+  <a class="logo brand-logo" href="index.html" aria-label="VetroXpress home">
+    <span class="brand-mark">VX</span>
+    <span class="brand-text">Vetro<span>Xpress</span></span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a class="active" href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="operations.html">Operations</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a class="nav-cta" href="contact.html">
+      Get in Touch →
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+      <span></span>
+    </button>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      Singapore Courier & Last-Mile Delivery
+    </div>
+    <h1>
+      <span class="line">Fast Local Delivery.</span>
+      <span class="line gradient">Handled With Business Discipline.</span>
+    </h1>
+    <p>
+      VetroXpress supports SMEs, online sellers, retailers, and office teams with
+      responsive parcel delivery, scheduled routes, and urgent dispatch across Singapore.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="https://wa.me/6588080794?text=Hi%20VetroXpress%2C%20I%20would%20like%20to%20request%20a%20delivery%20quote.">
+        WhatsApp For A Quote →
+      </a>
+      <a class="btn btn-secondary" href="services.html">
+        View Services
+      </a>
+    </div>
+    <div class="hero-strip">
+      <div class="strip-item">
+        <div class="strip-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M3 7h13v10H3z"/>
+            <path d="M16 10h3l2 3v4h-5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Same-Day Delivery</h3>
+          <p>Responsive islandwide courier support.</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M3 7l9-4 9 4-9 4-9-4z"/>
+            <path d="M3 7v10l9 4 9-4V7"/>
+          </svg>
+        </div>
+        <div>
+          <h3>E-Commerce Parcels</h3>
+          <p>Pickup and drop-off coordination.</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Scheduled Routes</h3>
+          <p>Recurring delivery runs for teams.</p>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M4 17V7"/>
+            <path d="M9 17V4"/>
+            <path d="M14 17v-7"/>
+            <path d="M19 17v-5"/>
+            <path d="M3 17h18"/>
+          </svg>
+        </div>
+        <div>
+          <h3>WhatsApp Response</h3>
+          <p>Quick confirmation for urgent jobs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fade-in">
+  <div class="split-section">
+    <div>
+      <div class="section-kicker">
+        Why Businesses Choose Us
+      </div>
+      <h2 class="section-title">
+        Delivery Support For Businesses That Cannot Afford Delays
+      </h2>
+      <p class="section-subtitle">
+        From urgent documents to retail parcels and recurring business routes,
+        VetroXpress keeps local deliveries clear, coordinated, and accountable.
+      </p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M12 3l8 4v10l-8 4-8-4V7z"/>
+          </svg>
+        </div>
+        <h3>Clear Pickup Details</h3>
+        <p>
+          Share pickup, drop-off, timing, and parcel details through WhatsApp or email.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <h3>Quick Job Confirmation</h3>
+        <p>
+          We confirm availability, delivery scope, and expected movement before dispatch.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M4 12h16"/>
+            <path d="M12 4v16"/>
+          </svg>
+        </div>
+        <h3>Business-Friendly Handling</h3>
+        <p>
+          Every job is managed with practical communication and delivery accountability.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-number">Fast</div>
+      <div class="metric-label">WhatsApp Response</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number">SG</div>
+      <div class="metric-label">Local Delivery Focus</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number">Clear</div>
+      <div class="metric-label">Job Confirmation</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number">Flex</div>
+      <div class="metric-label">One-Off & Recurring Jobs</div>
+    </div>
+  </div>
+  <div class="cta-panel">
+    <h2>
+      Need A Reliable Singapore Delivery Partner?
+    </h2>
+    <p>
+      Send us your pickup point, destination, parcel size, and preferred delivery timing.
+      We will reply with the next practical step.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="https://wa.me/6588080794?text=Hi%20VetroXpress%2C%20I%20need%20help%20with%20a%20Singapore%20delivery.">WhatsApp Now →</a>
+      <a class="btn btn-secondary" href="operations.html">Explore Operations</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo brand-logo" aria-label="VetroXpress">
+    <span class="brand-mark">VX</span>
+    <span class="brand-text">Vetro<span>Xpress</span></span>
+  </div>
+  <div class="footer-text">
+    Singapore courier, parcel delivery, and business logistics support
+  </div>
+  <div class="footer-text">
+    admin@vetroxpress.com
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="operations.html">Operations</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-text" style="margin-top:56px;">
+    © 2026 VetroXpress PTE. LTD. All rights reserved.
+  </div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/6588080794?text=Hi%20VetroXpress%2C%20I%20would%20like%20to%20ask%20about%20delivery%20support.">
+💬
+</a>
+<script>
+const glow = document.querySelector('.cursor-glow');
+document.addEventListener('mousemove', e=>{
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY > 40){
+    nav.classList.add('scrolled');
+  }else{
+    nav.classList.remove('scrolled');
+  }
+});
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.08}px)`;
+});
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+});
+document.querySelectorAll('.fade-in').forEach(el=>{
+  observer.observe(el);
+});
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+});
+</script>
+</body>
+</html>
